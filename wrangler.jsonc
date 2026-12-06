@@ -1,11 +1,26 @@
 {
   // Cloudflare Worker that serves the static site in ./site (Workers Builds deploys this on every push to main).
+  //
+  // It used to be assets-only. A Worker with nothing but static assets cannot have bindings, so the Volsplat
+  // API had nowhere to write: /api/v1/event answered 404 and every usage note was dropped. The script below
+  // handles those few paths and hands everything else to the asset server, so the site is unchanged.
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "pixelverse-site",
+  "main": "src/index.js",
   "compatibility_date": "2026-11-09",
   "assets": {
     "directory": "./site",
+    "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "none"
-  }
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "volsplat-telemetry",
+      "database_id": "44c7ade0-156f-4c3d-a5e6-af739e49dfbd"
+    }
+  ]
+  // STATS_KEY is set as a secret, not here: `npx wrangler secret put STATS_KEY`.
+  // Without it /api/v1/stats answers 401 to everyone, which is the safe default.
 }
