@@ -119,7 +119,11 @@ export async function handleVolsplat(request, env) {
         // never block a download over a counter
       }
     }
-    return Response.redirect(`https://dl.pixelversefx.com/${encodeURIComponent(key)}`, 302);
+    // Carry a short ?v= tag through to R2. Cloudflare caches by full URL, so a new build served under
+    // the same filename needs a new URL or the edge keeps handing out the previous one for hours.
+    const v = url.searchParams.get("v");
+    const tag = v && /^[A-Za-z0-9._-]{1,32}$/.test(v) ? `?v=${v}` : "";
+    return Response.redirect(`https://dl.pixelversefx.com/${encodeURIComponent(key)}${tag}`, 302);
   }
 
   // ---------------------------------------------------------------- the numbers
