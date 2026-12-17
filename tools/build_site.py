@@ -10,7 +10,7 @@ SHOP_MODE = os.environ.get("SHOP_LIVE", "0")
 SHOP_LIVE = SHOP_MODE in ("1", "soon")
 SHOP_FULL = SHOP_MODE == "1"
 ORIGIN = "https://www.pixelversefx.com"
-VER = "7"  # bump on every deploy to bust cached CSS/JS
+VER = "8"  # bump on every deploy to bust cached CSS/JS
 EMAIL = "pixelverse.va@gmail.com"
 PHONE_DISPLAY = "85906 33822"
 PHONE_TEL = "+918590633822"
@@ -152,8 +152,10 @@ def reel_row(key, name, blurb, meta, link_label):
 LOGO_LIST = [
     ("kaminho", "Kaminho", 177, 120, 76),
     ("woodfibre-lng", "Woodfibre LNG", 357, 120, 44),
+    ("qube-studios", "Qube Studios", 259, 119, 52),
     ("hunting", "Hunting", 336, 120, 46),
     ("baker-hughes", "Baker Hughes", 204, 120, 62),
+    ("annapurna-studios", "Annapurna Studios", 137, 170, 74),
     ("total", "Total", 420, 102, 40),
     ("microsoft", "Microsoft", 420, 90, 34),
     ("honeywell", "Honeywell", 420, 77, 30),
