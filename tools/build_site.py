@@ -10,7 +10,7 @@ SHOP_MODE = os.environ.get("SHOP_LIVE", "0")
 SHOP_LIVE = SHOP_MODE in ("1", "soon")
 SHOP_FULL = SHOP_MODE == "1"
 ORIGIN = "https://www.pixelversefx.com"
-VER = "8"  # bump on every deploy to bust cached CSS/JS
+VER = "9"  # bump on every deploy to bust cached CSS/JS
 EMAIL = "pixelverse.va@gmail.com"
 PHONE_DISPLAY = "85906 33822"
 PHONE_TEL = "+918590633822"
@@ -224,44 +224,10 @@ home = f"""<section class="hero" id="hero" aria-label="Pixelverse">
 
 {LOGOS_SECTION}
 {SOFT_PROMO}
-<section class="section tight" id="spatial">
-  <div class="wrap split">
-    <div class="lead">
-      <div class="lead-inner">
-        <h2 class="display">Spaces, shown at their best.</h2>
-        <p class="lede muted">For brokers, developers and designers who need a building to look the way it feels.</p>
-        <a class="textlink" href="/contact/" style="width:fit-content">Talk to us about a property</a>
-      </div>
-    </div>
-    <div class="list">
-      <ul class="services">
-        <li><h3>Twilight photography</h3><p>Dusk light brings out what daylight flattens: the texture of the architecture, the warmth of the interiors, the depth of the facade.</p></li>
-        <li><h3>Aerial and drone</h3><p>Estates and commercial developments seen at the scale, and in the context, that ground-level photography can’t give.</p></li>
-        <li><h3>Cinematic walkthroughs</h3><p>Composition and lighting that make each room feel considered, cut into a film that moves through the whole space.</p></li>
-        <li><h3>Landscape installation</h3><p>Careful, well-finished installation, built to look right on the first day and keep looking right.</p></li>
-        <li><h3>Sustainable landscapes</h3><p>Low-maintenance planting with native species and efficient irrigation.</p></li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section class="section statement" id="story">
-  <div class="wrap">
-    <h2 class="display">We turn buildings into visual essays.</h2>
-    <div class="row">
-      <p class="lede muted" style="max-width:30em">Every project starts with what the space is trying to say, and ends with images and films that say it clearly.</p>
-    </div>
-    <div class="row">
-      <a class="textlink" href="/about/">Read our story</a>
-      <a class="textlink" href="/portfolio/">See all work</a>
-    </div>
-  </div>
-</section>
-
 {CTA}"""
 
 page("/", "Pixelverse – Create what doesn’t exist",
-     "Pixelverse is a creative studio in Chennai: VFX, 3D and AI imagery, plus property photography, aerial film and landscape design.",
+     "Pixelverse is a creative studio in Chennai making VFX, 3D and AI imagery, and software for 3D capture.",
      "home", home, ["/assets/js/work.js", "/assets/js/site.js", "/assets/js/hero.js"],
      extra_head=f'<script type="application/ld+json">{ld}</script>\n', body_class="home")
 
