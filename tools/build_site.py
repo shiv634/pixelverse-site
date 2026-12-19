@@ -10,7 +10,7 @@ SHOP_MODE = os.environ.get("SHOP_LIVE", "0")
 SHOP_LIVE = SHOP_MODE in ("1", "soon")
 SHOP_FULL = SHOP_MODE == "1"
 ORIGIN = "https://www.pixelversefx.com"
-VER = "9"  # bump on every deploy to bust cached CSS/JS
+VER = "10"  # bump on every deploy to bust cached CSS/JS
 EMAIL = "pixelverse.va@gmail.com"
 PHONE_DISPLAY = "85906 33822"
 PHONE_TEL = "+918590633822"
@@ -208,6 +208,7 @@ home = f"""<section class="hero" id="hero" aria-label="Pixelverse">
   <p class="corner r">Chennai, India</p>
 </section>
 
+{LOGOS_SECTION}
 <section class="section" id="work">
   <div class="wrap">
     <div class="section-head">
@@ -222,7 +223,6 @@ home = f"""<section class="hero" id="hero" aria-label="Pixelverse">
   </div>
 </section>
 
-{LOGOS_SECTION}
 {SOFT_PROMO}
 {CTA}"""
 

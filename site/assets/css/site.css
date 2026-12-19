@@ -354,3 +354,4 @@ mark.ph{background:none;color:var(--phosphor);outline:1px dashed var(--line-stro
 .docs th{color:var(--faint);font-weight:500;white-space:nowrap}
 @media (max-width:900px){.docs-layout{grid-template-columns:minmax(0,1fr);gap:24px}.docs-toc{position:static}}
 .docs-toc a{border-bottom:0}.docs{min-width:0}.docs pre,.docs code{overflow-wrap:anywhere}
+#clients{padding-top:clamp(28px,4vw,48px);padding-bottom:0}#clients+.section{padding-top:clamp(56px,8vw,110px)}
